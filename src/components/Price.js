@@ -3,6 +3,7 @@ import { SubscriptionCard } from "./SubscriptionCard";
 import { Title } from "./Title";
 import Image from "next/image";
 import ButtonDestroy from "./ButtonDestroy";
+import { HIDE_SEANCE_GRATUITE } from "./BandeauFermetureNoel";
 
 export default function Prices({cream}) {
 	
@@ -32,15 +33,16 @@ export default function Prices({cream}) {
 						);
 					})}
 				</div>
-				<div className="w-fit mx-auto mt-10">
-
-				<ButtonDestroy
-											primary
-											text="Je veux ma 1ère séance GRATUITE !"
-											href={themeGeneralSettings.landingPageUrl}
-											target={"_blank"}
-											/>
-											</div>
+				{!HIDE_SEANCE_GRATUITE && (
+					<div className="w-fit mx-auto mt-10">
+						<ButtonDestroy
+							primary
+							text="Je veux ma 1ère séance GRATUITE !"
+							href={themeGeneralSettings.landingPageUrl}
+							target={"_blank"}
+						/>
+					</div>
+				)}
 			</div>
 	)
 }

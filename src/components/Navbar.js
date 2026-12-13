@@ -15,6 +15,7 @@ import {
 import { useRouter } from "next/router"
 import Link from "next/link"
 import ButtonDestroy from "./ButtonDestroy"
+import { HIDE_SEANCE_GRATUITE } from "./BandeauFermetureNoel"
 
 export const navigationURLS = (router) => {
 	return [
@@ -147,12 +148,14 @@ export default function Navbar() {
 												</Link>
 											))}
 
-										<ButtonDestroy
-											primary
-											text="Je veux ma 1ère séance GRATUITE !"
-											href={themeGeneralSettings.landingPageUrl}
-											target={"_blank"}
-										/>
+										{!HIDE_SEANCE_GRATUITE && (
+											<ButtonDestroy
+												primary
+												text="Je veux ma 1ère séance GRATUITE !"
+												href={themeGeneralSettings.landingPageUrl}
+												target={"_blank"}
+											/>
+										)}
 									</div>
 								</div>
 							</div>
@@ -269,15 +272,17 @@ export default function Navbar() {
 												alt="logo instagram de la Salle de sport Izi gym 17290 Aigrefeuille d'Aunis, proche de La Rochelle 17000"
 											/>
 										</Link>
-										<ButtonDestroy
-											primary
-											icon="/logo/gift.svg"
-											text={
-												"Je veux profiter de l'offre !"
-											}
-											target="_blank"
-											href={`${themeGeneralSettings.landingPageUrl}`}
-										/>
+										{!HIDE_SEANCE_GRATUITE && (
+											<ButtonDestroy
+												primary
+												icon="/logo/gift.svg"
+												text={
+													"Je veux profiter de l'offre !"
+												}
+												target="_blank"
+												href={`${themeGeneralSettings.landingPageUrl}`}
+											/>
+										)}
 									</div>
 								</div>
 							</div>

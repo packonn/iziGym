@@ -2,6 +2,7 @@ import { themeGeneralSettings } from "@/static-data"
 import ButtonDestroy from "./ButtonDestroy"
 import { SubscriptionCard } from "./SubscriptionCard"
 import { Title } from "./Title"
+import { HIDE_SEANCE_GRATUITE } from "./BandeauFermetureNoel"
 
 const SectionPrices = ({ subscriptions, infoSubscription, bgColor }) => {
 	bgColor = bgColor || "bg-[#F6F3F2]"
@@ -34,13 +35,15 @@ const SectionPrices = ({ subscriptions, infoSubscription, bgColor }) => {
 						dangerouslySetInnerHTML={{ __html: infoSubscription }}
 					></div>
 				</div>
-				<div className="w-fit mx-auto mt-4">
-					<ButtonDestroy
-						primary
-						text="Je veux ma 1ère séance GRATUITE !"
-						href={themeGeneralSettings.landingPageUrl}
-					/>
-				</div>
+				{!HIDE_SEANCE_GRATUITE && (
+					<div className="w-fit mx-auto mt-4">
+						<ButtonDestroy
+							primary
+							text="Je veux ma 1ère séance GRATUITE !"
+							href={themeGeneralSettings.landingPageUrl}
+						/>
+					</div>
+				)}
 			</div>
 		</div>
 	)

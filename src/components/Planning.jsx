@@ -3,6 +3,7 @@ import ButtonDestroy from "./ButtonDestroy"
 import { planning, themeGeneralSettings } from "@/static-data"
 import Image from "next/image"
 import Link from "next/link"
+import { HIDE_SEANCE_GRATUITE } from "./BandeauFermetureNoel"
 
 const Planning = (props) => {
 	let showTitle = props.showTitle ? true : false 
@@ -38,22 +39,24 @@ const Planning = (props) => {
 								target="_blank"
 							/>
 						</div>
-						<div className="relative">
-							<ButtonDestroy
-								primary
-								icon="/logo/gift.svg"
-								text="Je veux ma 1ère séance GRATUITE !"
-								href={themeGeneralSettings.landingPageUrl}
-								target={"_blank"}
-							/>
-							<div className="-rotate-[5deg] z-40  absolute -right-10 -bottom-10 bg-white shadow-xl drop-shadow-lg w-fit rounded px-2 py-1">
-								<div className="w-2 h-2 bg-primary rounded-full absolute top-[6px] left-1/2 transform -translate-x-1/2 -translate-y-1/2"></div>
-								<span className="text-black text-center flex justify-center text-sm pt-1">
-									Offre réservée <br />
-									aux nouveaux clients
-								</span>
+						{!HIDE_SEANCE_GRATUITE && (
+							<div className="relative">
+								<ButtonDestroy
+									primary
+									icon="/logo/gift.svg"
+									text="Je veux ma 1ère séance GRATUITE !"
+									href={themeGeneralSettings.landingPageUrl}
+									target={"_blank"}
+								/>
+								<div className="-rotate-[5deg] z-40  absolute -right-10 -bottom-10 bg-white shadow-xl drop-shadow-lg w-fit rounded px-2 py-1">
+									<div className="w-2 h-2 bg-primary rounded-full absolute top-[6px] left-1/2 transform -translate-x-1/2 -translate-y-1/2"></div>
+									<span className="text-black text-center flex justify-center text-sm pt-1">
+										Offre réservée <br />
+										aux nouveaux clients
+									</span>
+								</div>
 							</div>
-						</div>
+						)}
 					</div>
 					<Link href={"https://cms.izigym.fr/wp-content/uploads/2026/09/planning.png"} target="_blank">
 						<Image src="https://cms.izigym.fr/wp-content/uploads/2026/09/planning.png" alt="planning horaires cours collectif izi Gym" width={2000} height={1415} className="h-auto w-full mt-20 object-contain" />

@@ -2,6 +2,7 @@ import Image from "next/image"
 import { Title } from "./Title"
 import ButtonDestroy from "./ButtonDestroy"
 import { themeGeneralSettings } from "@/static-data"
+import { HIDE_SEANCE_GRATUITE } from "./BandeauFermetureNoel"
 
 const SectionWhy = () => {
 	const array = [
@@ -86,12 +87,21 @@ const SectionWhy = () => {
 						/>
 					</div>
 					<div className="flex justify-center items-center ">
-						<Title
-							title={"1ère séance"}
-							subtitle={"GRATUITE!"}
-							color={"secondary"}
-							textColor1={"white"}
-						/>
+						{HIDE_SEANCE_GRATUITE ? (
+							<Title
+								title={"Besoin d'infos ?"}
+								subtitle={"CONTACTEZ-NOUS"}
+								color={"secondary"}
+								textColor1={"white"}
+							/>
+						) : (
+							<Title
+								title={"1ère séance"}
+								subtitle={"GRATUITE!"}
+								color={"secondary"}
+								textColor1={"white"}
+							/>
+						)}
 					</div>
 					<div className="gap-y-4 flex flex-col md:items-start items-center">
 						<ButtonDestroy

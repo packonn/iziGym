@@ -5,6 +5,7 @@ import Link from "next/link"
 import { useRouter } from "next/router"
 import { themeGeneralSettings } from "../static-data"
 import ButtonDestroy from "./ButtonDestroy"
+import { HIDE_SEANCE_GRATUITE } from "./BandeauFermetureNoel"
 
 export const infos = [
 	{
@@ -62,14 +63,16 @@ const Footer = ({ contactBannerColor }) => {
 											</Link>
 										)
 									})}
-									<div className="w-fit">
-										<ButtonDestroy
-											primary
-											text="Je veux ma 1ère séance GRATUITE !"
-											href={themeGeneralSettings.landingPageUrl}
-											target={"_blank"}
-										/>
-									</div>
+									{!HIDE_SEANCE_GRATUITE && (
+										<div className="w-fit">
+											<ButtonDestroy
+												primary
+												text="Je veux ma 1ère séance GRATUITE !"
+												href={themeGeneralSettings.landingPageUrl}
+												target={"_blank"}
+											/>
+										</div>
+									)}
 								</div>
 							</div>
 						</div>

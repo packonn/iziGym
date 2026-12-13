@@ -4,39 +4,42 @@ import clock from "../../public/logo/clock.svg"
 import phone from "../../public/logo/phone.svg"
 import Link from "next/link"
 import {  themeGeneralSettings } from "../static-data"
+import { HIDE_SEANCE_GRATUITE } from "./BandeauFermetureNoel"
 
 const BandeauInfo = () => {
 	return (
 		<div className=" bg-secondary text-white text-xs relative  ">
 			<div className=" fixed  bottom-4  right-4  gap-2 flex flex-col">
-				<Link
-					href={themeGeneralSettings.landingPageUrl}
-					target="_blank"
-					className="ml-2 text-14 leading-[16px] bg-primary py-2 pb-4 px-4 rounded-xl flex items-center justify-center flex-col drop-shadow-xl"
-				>
-					<div className="flex flex-col font-anton">
-						<span className="text-center font-anton tracking-[1px]">
-							1ère
-						</span>
+				{!HIDE_SEANCE_GRATUITE && (
+					<Link
+						href={themeGeneralSettings.landingPageUrl}
+						target="_blank"
+						className="ml-2 text-14 leading-[16px] bg-primary py-2 pb-4 px-4 rounded-xl flex items-center justify-center flex-col drop-shadow-xl"
+					>
+						<div className="flex flex-col font-anton">
+							<span className="text-center font-anton tracking-[1px]">
+								1ère
+							</span>
 
-						<span className="text-center font-anton tracking-[1px]">
-							SÉANCE
-						</span>
-						<span className="text-center font-anton tracking-[1px]">
-							GRATUITE
-						</span>
-						<span className="text-center font-anton tracking-[1px] underline">
-							ICI
-						</span>
-					</div>
-					<Image
-						src={"/logo/gift.svg"}
-						alt="phone logo"
-						width={30}
-						height={30}
-						className="object-contain"
-					/>
-				</Link>
+							<span className="text-center font-anton tracking-[1px]">
+								SÉANCE
+							</span>
+							<span className="text-center font-anton tracking-[1px]">
+								GRATUITE
+							</span>
+							<span className="text-center font-anton tracking-[1px] underline">
+								ICI
+							</span>
+						</div>
+						<Image
+							src={"/logo/gift.svg"}
+							alt="phone logo"
+							width={30}
+							height={30}
+							className="object-contain"
+						/>
+					</Link>
+				)}
 				<div className="flex items-center justify-between">
 					<a
 						href={`tel:${themeGeneralSettings?.phone}`}

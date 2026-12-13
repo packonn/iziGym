@@ -5,6 +5,7 @@ import Image from "next/image"
 // import { LocationMarkerIcon, MailIcon, MapIcon, PhoneIcon } from "@heroicons/react/solid";
 import Loader from "./Loader"
 import { Title } from "./Title"
+import { HIDE_SEANCE_GRATUITE } from "./BandeauFermetureNoel"
 
 export const formsStyles = {
 	field: "w-full outline-none  text-black text-black block  border-b-black border-b ",
@@ -98,10 +99,12 @@ export default function SectionContact(props) {
 						subtitle="contactez-nous"
 						color="secondary"
 					/>
-					<p className="font-bold text-xl mb-10">
-						Obtenez votre première séance{" "}
-						<span className="text-primary">GRATUITE !</span>
-					</p>
+					{!HIDE_SEANCE_GRATUITE && (
+						<p className="font-bold text-xl mb-10">
+							Obtenez votre première séance{" "}
+							<span className="text-primary">GRATUITE !</span>
+						</p>
+					)}
 					<div className="mt-6">
 						<label className={formsStyles.label}>
 							{" "}
@@ -173,7 +176,11 @@ export default function SectionContact(props) {
 					<div className="mt-[20px] font-light">
 						<label className={formsStyles.label}>Message *</label>
 						<textarea
-							placeholder="Bonjour, je suis intéressé par votre offre..."
+							placeholder={
+								HIDE_SEANCE_GRATUITE
+									? "Bonjour, j'ai une question..."
+									: "Bonjour, je suis intéressé par votre offre..."
+							}
 							{...register("message", {
 								required: "Veuillez entrer votre message",
 							})}
